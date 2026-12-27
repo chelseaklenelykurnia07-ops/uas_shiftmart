@@ -39,7 +39,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('Halo, Kepala Toko'), findsOneWidget);
+    expect(find.text('Halo, Admin!'), findsOneWidget);
     expect(find.text('Selamat Datang di ShiftMart'), findsOneWidget);
     expect(find.text('Beranda'), findsOneWidget);
     expect(find.text('Jadwal'), findsOneWidget);

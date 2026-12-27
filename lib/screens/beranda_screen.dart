@@ -57,9 +57,11 @@ class BerandaScreen extends StatelessWidget {
         : jadwalHariIni.where((j) => j.shift.id == activeShift.id).toList();
 
     final tercatatMasuk = activeShiftSchedules
-        .where((j) =>
-            j.jadwal.id != null &&
-            provider.findPresensiByJadwalId(j.jadwal.id!) != null)
+        .where(
+          (j) =>
+              j.jadwal.id != null &&
+              provider.findPresensiByJadwalId(j.jadwal.id!) != null,
+        )
         .length;
 
     return RefreshIndicator(
@@ -81,10 +83,7 @@ class BerandaScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    'Halo, Kepala Toko',
-                    style: ShiftMartTheme.displayLgMobile(),
-                  ),
+                  Text('Halo, Admin!', style: ShiftMartTheme.displayLgMobile()),
                 ],
               ),
               CircleIconButton(
@@ -102,8 +101,7 @@ class BerandaScreen extends StatelessWidget {
             ShiftMartEmptyView(
               icon: Icons.storefront_rounded,
               title: 'Selamat Datang di ShiftMart',
-              description:
-                  'Belum ada data karyawan. Tambah karyawan pertama atau muat data contoh untuk langsung melihat simulasi jadwal, presensi, dan lembur.',
+              description: 'Belum ada data karyawan. Tambah karyawan pertama atau muat data contoh untuk langsung melihat simulasi jadwal, presensi, dan lembur.',
               actionLabel: 'Muat Data Contoh',
               onAction: () async {
                 await provider.muatDataContoh();
@@ -366,8 +364,9 @@ class _ActiveShiftCard extends StatelessWidget {
                     Text(
                       'Shift Berjalan Sekarang',
                       style: ShiftMartTheme.labelMd(
-                        color: ShiftMartColors.onPrimaryContainer
-                            .withValues(alpha: 0.9),
+                        color: ShiftMartColors.onPrimaryContainer.withValues(
+                          alpha: 0.9,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -385,8 +384,9 @@ class _ActiveShiftCard extends StatelessWidget {
                           ? '${activeShift!.rangeLabel} WIB'
                           : '-',
                       style: ShiftMartTheme.monoMd(
-                        color: ShiftMartColors.onPrimaryContainer
-                            .withValues(alpha: 0.95),
+                        color: ShiftMartColors.onPrimaryContainer.withValues(
+                          alpha: 0.95,
+                        ),
                       ),
                     ),
                   ],
@@ -414,8 +414,9 @@ class _ActiveShiftCard extends StatelessWidget {
               Text(
                 'Presensi masuk tercatat',
                 style: ShiftMartTheme.bodySm(
-                  color:
-                      ShiftMartColors.onPrimaryContainer.withValues(alpha: 0.9),
+                  color: ShiftMartColors.onPrimaryContainer.withValues(
+                    alpha: 0.9,
+                  ),
                 ),
               ),
               Text(
@@ -447,8 +448,9 @@ class _ActiveShiftCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: ShiftMartTheme.bodySm(
-                    color: ShiftMartColors.onPrimaryContainer
-                        .withValues(alpha: 0.9),
+                    color: ShiftMartColors.onPrimaryContainer.withValues(
+                      alpha: 0.9,
+                    ),
                   ),
                 ),
               ),
@@ -459,8 +461,10 @@ class _ActiveShiftCard extends StatelessWidget {
                   backgroundColor: ShiftMartColors.surfaceContainerLowest,
                   foregroundColor: ShiftMartColors.primary,
                   elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
