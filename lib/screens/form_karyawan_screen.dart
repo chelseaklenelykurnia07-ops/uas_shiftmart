@@ -76,9 +76,7 @@ class _FormKaryawanScreenState extends State<FormKaryawanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.isEditMode
-                            ? 'Ubah Karyawan'
-                            : 'Tambah Karyawan',
+                        widget.isEditMode ? 'Ubah Karyawan' : 'Tambah Karyawan',
                         style: ShiftMartTheme.headlineLg(),
                       ),
                       Text(
@@ -142,7 +140,7 @@ class _FormKaryawanScreenState extends State<FormKaryawanScreen> {
                       style: ShiftMartTheme.monoMd(),
                       onChanged: (_) => setState(() {}),
                       decoration: InputDecoration(
-                        hintText: '3460000',
+                        hintText: '3.460.000',
                         prefixIcon: Padding(
                           padding: const EdgeInsets.only(left: 14, right: 8),
                           child: Text(
@@ -152,8 +150,10 @@ class _FormKaryawanScreenState extends State<FormKaryawanScreen> {
                             ),
                           ),
                         ),
-                        prefixIconConstraints:
-                            const BoxConstraints(minWidth: 0, minHeight: 0),
+                        prefixIconConstraints: const BoxConstraints(
+                          minWidth: 0,
+                          minHeight: 0,
+                        ),
                       ),
                       validator: (value) {
                         final parsed = int.tryParse(value?.trim() ?? '');
@@ -283,9 +283,8 @@ class _FormKaryawanScreenState extends State<FormKaryawanScreen> {
     setState(() => _submitting = false);
 
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
       return;
     }
 
